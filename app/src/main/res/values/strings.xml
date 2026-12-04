@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NNC 2027 Admin</string>
+    <string name="tab_admin">Admin</string>
+    <string name="tab_scan">Gate Scanner</string>
+    <string name="error_title">Cannot reach the admin site</string>
+    <string name="error_message">Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+</resources>
