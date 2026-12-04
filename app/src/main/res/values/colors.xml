@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colours — same as the admin website (clean, light, card-based). -->
+    <color name="navy">#17416B</color>
+    <color name="navy_dark">#0C2740</color>
+    <color name="teal">#0F766E</color>
+    <color name="gold">#D6B66D</color>
+    <color name="background">#F7F9FA</color>
+    <color name="text_primary">#243B53</color>
+    <color name="text_secondary">#5A6B7D</color>
+    <color name="error_red">#B42318</color>
+
+    <!-- Launcher icon background (adaptive icon). -->
+    <color name="ic_launcher_background">#17416B</color>
+</resources>
