@@ -1,0 +1,63 @@
+# Build the NNC 2027 Admin APK.
+#
+# Every push to main (and every version tag) builds the debug APK and
+# uploads it as a downloadable artifact. A tag (for example v1.0) also
+# attaches the APK to a GitHub Release, so it can be downloaded and
+# installed on a phone straight from the Releases page.
+#
+# The debug APK is signed with the standard debug key, so it installs
+# on a phone like a normal app. No signing key is needed for testing.
+# (A Play Store release would need a real signing key — not needed here.)
+
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Confirm Android SDK is available
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" 2>/dev/null | head || echo "SDK platforms not listed (the build will fail with a clear error if the SDK is missing)"
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk nnc2027-admin-debug.apk
+
+      - name: Upload APK as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nnc2027-admin-debug-apk
+          path: nnc2027-admin-debug.apk
+
+      - name: Attach APK to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: nnc2027-admin-debug.apk
